@@ -1327,7 +1327,7 @@ def test_text_beside_a_table_keeps_its_order(tmp_path: Path) -> None:
     def order(doc: Document) -> list[str]:
         # The spaces read inside monospaced code depend on the font that
         # PDFium draws, which a system chooses for a font that the PDF does
-        # not embed, as the README tells: the lines are found without them.
+        # not embed: the lines are found without them.
         text = "\n".join(
             b.text for b in doc.blocks if b.kind is not BlockKind.TABLE
         ).replace(" ", "")
