@@ -89,7 +89,7 @@ def test_leaders_without_title_and_plain_numbers() -> None:
         ("Fig 4 Overview", False),
     ],
 )
-def test_is_caption(text: str, expected: bool) -> None:  # ruff: ignore[boolean-type-hint-positional-argument] - pytest parameter
+def test_is_caption(text: str, expected: bool) -> None:  # ruff: ignore[boolean-annotated-positional-parameter] - pytest parameter
     """A caption starts with a label and a number, such as Figure 2.1."""
     assert is_caption(text) is expected
 

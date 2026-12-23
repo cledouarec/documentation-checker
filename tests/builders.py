@@ -831,7 +831,7 @@ def _mkdocs_section(section: Section, resolve: Resolver) -> str:
     return "\n".join(parts)
 
 
-def _mkdocs_page(  # ruff: ignore[too-many-arguments] - test page template
+def _mkdocs_page(  # ruff: ignore[too-many-parameters] - test page template
     spec: DocSpec,
     title: str,
     body: str,

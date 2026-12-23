@@ -261,7 +261,7 @@ def _count(counter: Counter[str], key: str, amount: int) -> None:
         counter[key] += amount
 
 
-def _read_page(  # ruff: ignore[too-many-arguments] - one keyword per part of the page that is read
+def _read_page(  # ruff: ignore[too-many-parameters] - one keyword per part of the page that is read
     pdf: pdfium.PdfDocument,
     index: int,
     path: Path,
@@ -670,7 +670,7 @@ def _with_placed(
     return ordered
 
 
-def _blocks(  # ruff: ignore[too-many-arguments] - one input per earlier step
+def _blocks(  # ruff: ignore[too-many-parameters] - one input per earlier step
     drafts: Sequence[DraftBlock],
     texts: Sequence[str],
     *,
@@ -1022,7 +1022,7 @@ def _page_facts(
     )
 
 
-def load_pdf(  # ruff: ignore[too-many-arguments] - one keyword per part of the document that is read
+def load_pdf(  # ruff: ignore[too-many-parameters] - one keyword per part of the document that is read
     path: Path,
     cfg: PdfConfig,
     *,

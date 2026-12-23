@@ -288,7 +288,7 @@ class _Heading(Paragraph):
 class _Document(BaseDocTemplate):
     """An A4 document with a running header and footer on each page."""
 
-    def __init__(  # ruff: ignore[too-many-arguments] - one keyword per PDF feature
+    def __init__(  # ruff: ignore[too-many-parameters] - one keyword per PDF feature
         self,
         path: Path,
         spec: DocSpec,
@@ -391,7 +391,7 @@ def _title_markup(text: str, lang: str) -> str:
     return html.escape(pdf_typography(text, lang), quote=False)
 
 
-def _section_flowables(  # ruff: ignore[too-many-arguments] - one keyword per figure option
+def _section_flowables(  # ruff: ignore[too-many-parameters] - one keyword per figure option
     section: Section,
     lang: str,
     *,
@@ -452,7 +452,7 @@ def _scan_flowable() -> Image:
     return Image(buffer, width=_W, height=_H)
 
 
-def build_reportlab_pdf(  # ruff: ignore[too-many-arguments] - one keyword per PDF feature
+def build_reportlab_pdf(  # ruff: ignore[too-many-parameters] - one keyword per PDF feature
     spec: DocSpec,
     out: Path,
     *,
@@ -831,7 +831,7 @@ def _stream_object(entries: str, data: bytes) -> bytes:
 _RGB_IMAGE: Final = "/ColorSpace /DeviceRGB /BitsPerComponent 8"
 
 
-def build_image_stream_pdf(  # ruff: ignore[too-many-arguments] - one keyword per feature of the image and its pages
+def build_image_stream_pdf(  # ruff: ignore[too-many-parameters] - one keyword per feature of the image and its pages
     out: Path,
     data: bytes,
     *,
@@ -897,7 +897,7 @@ _FIGURE_CONTENT: Final = (
 )
 
 
-def build_figure_pdf(  # ruff: ignore[too-many-arguments] - one keyword per feature of the figure and its pages
+def build_figure_pdf(  # ruff: ignore[too-many-parameters] - one keyword per feature of the figure and its pages
     out: Path,
     *,
     form: bool,
@@ -1690,7 +1690,7 @@ class _Tagging:
         self.content.append(f"/{tag} <</MCID {mcid}>> BDC\n{operators}\nEMC")
         return str(mcid)
 
-    def element(  # ruff: ignore[too-many-arguments] - one keyword per entry of the element
+    def element(  # ruff: ignore[too-many-parameters] - one keyword per entry of the element
         self,
         number: int,
         kind: str,
@@ -1950,7 +1950,7 @@ def _tagged_head(
     ]
 
 
-def build_tagged_pdf(  # ruff: ignore[too-many-arguments] - one keyword per feature of the structure
+def build_tagged_pdf(  # ruff: ignore[too-many-parameters] - one keyword per feature of the structure
     out: Path,
     *,
     headings: Sequence[tuple[int, str]] = ((1, "Guide"), (2, "Install")),
@@ -2799,7 +2799,7 @@ SETTING_ROWS: Final = (
 )
 
 
-def build_table_pdf(  # ruff: ignore[too-many-arguments] - one keyword per feature of the table
+def build_table_pdf(  # ruff: ignore[too-many-parameters] - one keyword per feature of the table
     out: Path,
     *,
     margin: float,
@@ -3260,7 +3260,7 @@ def build_busy_page_pdf(
     )
 
 
-def build_form_fanout_pdf(  # ruff: ignore[too-many-arguments] - one keyword per feature of the drawings
+def build_form_fanout_pdf(  # ruff: ignore[too-many-parameters] - one keyword per feature of the drawings
     out: Path,
     *,
     calls: int,
@@ -3713,7 +3713,7 @@ def _draw_cell(canvas: Canvas, text: str, x: float, y: float, _: int) -> None:
     canvas.drawString(x, y, text)
 
 
-def _ruled_table(  # ruff: ignore[too-many-arguments] - one keyword per feature of the table
+def _ruled_table(  # ruff: ignore[too-many-parameters] - one keyword per feature of the table
     canvas: Canvas,
     rows: Sequence[Sequence[str]],
     *,
@@ -4461,7 +4461,7 @@ def swap_pages(source: Path, out: Path, first: int, second: int) -> Path:
     return out
 
 
-def make_chars(  # ruff: ignore[too-many-arguments] - one keyword per attribute of a character
+def make_chars(  # ruff: ignore[too-many-parameters] - one keyword per attribute of a character
     text: str,
     x0: float,
     baseline: float,
@@ -4536,7 +4536,7 @@ def make_page(
     )
 
 
-def make_segment(  # ruff: ignore[too-many-arguments] - one keyword per attribute of a segment
+def make_segment(  # ruff: ignore[too-many-parameters] - one keyword per attribute of a segment
     text: str,
     x0: float,
     baseline: float,
@@ -4575,7 +4575,7 @@ def make_segment(  # ruff: ignore[too-many-arguments] - one keyword per attribut
     )
 
 
-def make_line(  # ruff: ignore[too-many-arguments] - one keyword per attribute of a line
+def make_line(  # ruff: ignore[too-many-parameters] - one keyword per attribute of a line
     text: str,
     baseline: float,
     *,

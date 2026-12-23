@@ -493,7 +493,7 @@ def find_tables(
             plumber_pages = pdf.pages
         except MemoryError:
             raise
-        except Exception as exc:  # ruff: ignore[blind-except] - pdfminer raises many kinds of errors on hostile files
+        except Exception as exc:  # ruff: ignore[catch-exception-or-base-exception] - pdfminer raises many kinds of errors on hostile files
             return {}, [f"{NOT_READ}{_reason(exc)}"], {}
         if len(plumber_pages) != page_count:
             return {}, [_NO_MATCH], {}
@@ -508,7 +508,7 @@ def find_tables(
                 )
             except MemoryError:
                 raise
-            except Exception as exc:  # ruff: ignore[blind-except] - pdfminer raises many kinds of errors on hostile files
+            except Exception as exc:  # ruff: ignore[catch-exception-or-base-exception] - pdfminer raises many kinds of errors on hostile files
                 notes.append(
                     f"page {wanted.index + 1}: {NOT_READ}{_reason(exc)}",
                 )

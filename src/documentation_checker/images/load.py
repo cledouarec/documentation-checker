@@ -296,7 +296,7 @@ def _checked_jpeg(jpeg: bytes, announced: int) -> int | None:
     header = _checked_header(jpeg_header(jpeg), announced)
     try:
         return _draft_decoded(jpeg, header)
-    except Exception:  # ruff: ignore[blind-except] - any decoder failure on an untrusted JPEG means it cannot be decoded
+    except Exception:  # ruff: ignore[catch-exception-or-base-exception] - any decoder failure on an untrusted JPEG means it cannot be decoded
         raise UnreadableImage(CANNOT_DECODE) from None
 
 

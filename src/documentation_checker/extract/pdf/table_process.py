@@ -182,7 +182,7 @@ def _table_reader(
     with sender:
         try:
             found = _bounded_tables(path, pages, page_count, limits)
-        except Exception as exc:  # ruff: ignore[blind-except] - the command raises it again
+        except Exception as exc:  # ruff: ignore[catch-exception-or-base-exception] - the command raises it again
             sender.send((None, exc))
         else:
             sender.send((found, None))
