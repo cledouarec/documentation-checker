@@ -19,7 +19,7 @@ from tests.pdf_builders import make_line
 BODY = 11.0  # The body size of the test documents, in points.
 
 
-def _block(  # ruff: ignore[too-many-arguments] - one keyword per attribute of a block
+def _block(  # ruff: ignore[too-many-parameters] - one keyword per attribute of a block
     text: str,
     *,
     page: int = 0,

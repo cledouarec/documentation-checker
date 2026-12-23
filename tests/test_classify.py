@@ -442,7 +442,7 @@ def test_hyphens_next_to_digits_are_compared(ref: str, new: str) -> None:
         ("x\U0000e000y", True),
     ],
 )
-def test_has_encoding_damage(text: str, damaged: bool) -> None:  # ruff: ignore[boolean-type-hint-positional-argument] - pytest parameter
+def test_has_encoding_damage(text: str, damaged: bool) -> None:  # ruff: ignore[boolean-annotated-positional-parameter] - pytest parameter
     """Replacement, private use and mojibake characters are detected."""
     assert has_encoding_damage(text) is damaged
 

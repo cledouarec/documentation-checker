@@ -545,7 +545,7 @@ def _unmatched(rows: Sequence[int], columns: Sequence[int]) -> list[Pair]:
     ]
 
 
-def _greedy(  # ruff: ignore[too-many-arguments, too-many-positional-arguments] - the two documents, a gap of them and the shared budget
+def _greedy(  # ruff: ignore[too-many-parameters, too-many-positional-parameters] - the two documents, a gap of them and the shared budget
     ref: Sequence[Block],
     new: Sequence[Block],
     rows: Sequence[int],
@@ -782,7 +782,7 @@ def _run_similarity(
     )
 
 
-def _candidates(  # ruff: ignore[too-many-arguments, too-many-positional-arguments] - the two documents, a gap of them and the shared budget
+def _candidates(  # ruff: ignore[too-many-parameters, too-many-positional-parameters] - the two documents, a gap of them and the shared budget
     ref: Sequence[Block],
     new: Sequence[Block],
     rows: Sequence[int],
@@ -837,7 +837,7 @@ def _select(candidates: list[_Candidate]) -> list[_Candidate]:
     return sorted(kept, key=lambda c: c.ref_start)
 
 
-def _align_gap(  # ruff: ignore[too-many-arguments, too-many-positional-arguments] - the two documents, a gap of them and the shared budget
+def _align_gap(  # ruff: ignore[too-many-parameters, too-many-positional-parameters] - the two documents, a gap of them and the shared budget
     ref: Sequence[Block],
     new: Sequence[Block],
     rows: Sequence[int],

@@ -1017,7 +1017,7 @@ def test_image_on_a_turned_page_turns_upright(
 )
 def test_image_beyond_the_pixel_limit_is_not_decoded(
     tmp_path: Path,
-    header: bool,  # ruff: ignore[boolean-type-hint-positional-argument] - pytest parameter
+    header: bool,  # ruff: ignore[boolean-annotated-positional-parameter] - pytest parameter
     image_format: str,
 ) -> None:
     """An image whose dictionary or header has too many pixels is refused."""

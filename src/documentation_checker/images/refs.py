@@ -171,10 +171,10 @@ def raster_ref(
     )
 
 
-def pixels_ref(  # ruff: ignore[too-many-arguments] - the fields of a decoded PDF bitmap
+def pixels_ref(  # ruff: ignore[too-many-parameters] - the fields of a decoded PDF bitmap
     image: Image.Image,
     *,
-    format: str,  # ruff: ignore[builtin-argument-shadowing] - field name of ImageRef
+    format: str,  # ruff: ignore[builtin-parameter-shadowing] - field name of ImageRef
     digest: str,
     source: PixelSource,
     size: int | None = None,
@@ -218,10 +218,10 @@ def pixels_ref(  # ruff: ignore[too-many-arguments] - the fields of a decoded PD
     )
 
 
-def unreadable_ref(  # ruff: ignore[too-many-arguments] - the fields of an image without pixels
+def unreadable_ref(  # ruff: ignore[too-many-parameters] - the fields of an image without pixels
     *,
     name: str,
-    format: str,  # ruff: ignore[builtin-argument-shadowing] - field name of ImageRef
+    format: str,  # ruff: ignore[builtin-parameter-shadowing] - field name of ImageRef
     digest: str,
     problem: str,
     alt: str | None = None,

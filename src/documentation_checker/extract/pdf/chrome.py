@@ -370,7 +370,7 @@ def _add_title(
         home.add(page)
 
 
-def title_pages(  # ruff: ignore[too-many-arguments] - one input per source of titles
+def title_pages(  # ruff: ignore[too-many-parameters] - one input per source of titles
     pages: Sequence[Sequence[Segment]],
     heights: Sequence[float],
     bookmarks: Sequence[Bookmark],
@@ -671,7 +671,7 @@ def _whole_lines(
     return kept
 
 
-def find_chrome(  # ruff: ignore[too-many-arguments] - one input per attribute of the pages, and the settings
+def find_chrome(  # ruff: ignore[too-many-parameters] - one input per attribute of the pages, and the settings
     pages: Sequence[Sequence[Segment]],
     heights: Sequence[float],
     titles: Mapping[str, frozenset[int]],

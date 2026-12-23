@@ -668,7 +668,7 @@ def _table_block(
     return Placed(first.page, first.box[3], first.box[0], block, first.box[1])
 
 
-def _table_blocks(  # ruff: ignore[too-many-arguments] - the boxes of the blocks are asked for apart
+def _table_blocks(  # ruff: ignore[too-many-parameters] - the boxes of the blocks are asked for apart
     found: Sequence[PdfTable],
     kept: Sequence[Sequence[Segment]],
     images: Sequence[Placed],
@@ -728,7 +728,7 @@ def flow(
     ]
 
 
-def with_tables(  # ruff: ignore[too-many-arguments] - the boxes of the blocks are asked for apart
+def with_tables(  # ruff: ignore[too-many-parameters] - the boxes of the blocks are asked for apart
     images: Sequence[Placed],
     found: KeptTables,
     kept: Sequence[Sequence[Segment]],

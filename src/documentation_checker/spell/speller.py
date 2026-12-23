@@ -307,7 +307,7 @@ class Speller:
         dictionary = self._dictionary(lang)
         try:
             return dictionary.lookup(form)
-        except Exception:  # ruff: ignore[blind-except] - spylls may fail in any way on a word of an untrusted document; the word is then taken as known, and counted
+        except Exception:  # ruff: ignore[catch-exception-or-base-exception] - spylls may fail in any way on a word of an untrusted document; the word is then taken as known, and counted
             self._failed += 1
             return True
 

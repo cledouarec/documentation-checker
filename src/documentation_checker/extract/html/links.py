@@ -342,7 +342,7 @@ class LinkResolver:
         )
 
 
-def resolve_links(  # ruff: ignore[too-many-arguments] - the links, their page, and the four facts of the site that resolve them
+def resolve_links(  # ruff: ignore[too-many-parameters] - the links, their page, and the four facts of the site that resolve them
     raw: Sequence[tuple[str, str]],
     page: str,
     *,

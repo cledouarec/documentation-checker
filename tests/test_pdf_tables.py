@@ -237,7 +237,7 @@ def test_a_ruled_strip_is_no_table(tmp_path: Path) -> None:
 def test_half_of_the_cells_hold_text(
     tmp_path: Path,
     rows: list[tuple[str, ...]],
-    table: bool,  # ruff: ignore[boolean-type-hint-positional-argument] - pytest parameter
+    table: bool,  # ruff: ignore[boolean-annotated-positional-parameter] - pytest parameter
 ) -> None:
     """A grid is a table when half of its cells at least hold text."""
     pdf = build_ruled_grid_pdf(tmp_path / "g.pdf", rows)
@@ -526,7 +526,7 @@ def test_pages_of_too_much_work_are_counted_quickly(
 def test_forms_within_forms_have_a_depth(
     tmp_path: Path,
     depth: int,
-    cycle: bool,  # ruff: ignore[boolean-type-hint-positional-argument] - pytest parameter
+    cycle: bool,  # ruff: ignore[boolean-annotated-positional-parameter] - pytest parameter
     skipped: dict[str, int],
 ) -> None:
     """Forms drawn deeper than the limit, or in a cycle, are too much work."""
@@ -784,7 +784,7 @@ def test_a_reader_that_cannot_start_reads_no_table(
         """A context of processes that cannot open a pipe."""
 
         @staticmethod
-        def Pipe(*_: object, **__: object) -> None:  # ruff: ignore[invalid-function-name] - the name of multiprocessing
+        def Pipe(*_: object, **__: object) -> None:  # ruff: ignore[non-lowercase-function-name] - the name of multiprocessing
             """Fail as a system without free descriptors does."""
             raise OSError
 
@@ -1291,7 +1291,7 @@ def test_figure_boxes_are_read_without_images(tmp_path: Path) -> None:
 def test_crowded_pages_are_told(
     tmp_path: Path,
     paths: int,
-    crowded: bool,  # ruff: ignore[boolean-type-hint-positional-argument] - pytest parameter
+    crowded: bool,  # ruff: ignore[boolean-annotated-positional-parameter] - pytest parameter
 ) -> None:
     """The reader tells a page whose paths are too many to look for figures."""
     pdf = build_dense_paths_pdf(tmp_path / "d.pdf", paths=paths)

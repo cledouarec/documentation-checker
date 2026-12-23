@@ -1626,7 +1626,7 @@ def _text_quota(textpage: pdfium.PdfTextPage) -> int:
     return LINK_TEXT_WORK // max(1, chars)
 
 
-def read_links(  # ruff: ignore[too-many-arguments] - one keyword per bound and memory of the reading
+def read_links(  # ruff: ignore[too-many-parameters] - one keyword per bound and memory of the reading
     pdf: pdfium.PdfDocument,
     page: pdfium.PdfPage,
     textpage: pdfium.PdfTextPage,
@@ -1778,7 +1778,7 @@ def _read_open_page(
     )
 
 
-def read_page(  # ruff: ignore[too-many-arguments] - one keyword per part of the page that is read
+def read_page(  # ruff: ignore[too-many-parameters] - one keyword per part of the page that is read
     pdf: pdfium.PdfDocument,
     index: int,
     *,

@@ -827,7 +827,7 @@ def read_tags(path: Path) -> TagTree:
             if encrypted and not reader.decrypt(""):
                 return TagTree((), 0, _ENCRYPTED)
             tree = _read(reader, walk, inflation)
-        except (Exception, _BoundError) as exc:  # ruff: ignore[blind-except] - pypdf raises many kinds of errors on hostile files
+        except (Exception, _BoundError) as exc:  # ruff: ignore[catch-exception-or-base-exception] - pypdf raises many kinds of errors on hostile files
             if encrypted or _encrypted(path):
                 return TagTree((), walk.items, _ENCRYPTED)
             reason = printable(

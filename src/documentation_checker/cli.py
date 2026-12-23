@@ -263,7 +263,7 @@ def main(ctx: click.Context) -> None:
 @main.command()
 @click.argument("doc", type=click.Path(exists=True, path_type=Path))
 @_config_options
-def extract(  # ruff: ignore[too-many-arguments] - Click passes options as keywords
+def extract(  # ruff: ignore[too-many-parameters] - Click passes options as keywords
     *,
     doc: Path,
     config: Path | None,
@@ -299,7 +299,7 @@ def extract(  # ruff: ignore[too-many-arguments] - Click passes options as keywo
     help="Do not report blocks that only changed place.",
 )
 @_config_options
-def compare(  # ruff: ignore[too-many-arguments] - Click passes options as keywords
+def compare(  # ruff: ignore[too-many-parameters] - Click passes options as keywords
     *,
     ref: Path,
     new: Path,
@@ -367,7 +367,7 @@ def compare(  # ruff: ignore[too-many-arguments] - Click passes options as keywo
     help="Write the unknown words to this file, one per line.",
 )
 @partial(_config_options, no_images=_NO_IMAGES_AUDIT)
-def audit(  # ruff: ignore[too-many-arguments] - Click passes options as keywords
+def audit(  # ruff: ignore[too-many-parameters] - Click passes options as keywords
     *,
     doc: Path,
     output: Path | None,

@@ -270,7 +270,7 @@ def _url_path(url: str) -> str:
         return url
 
 
-def _unreadable(  # ruff: ignore[too-many-arguments] - the facts of an image without pixels
+def _unreadable(  # ruff: ignore[too-many-parameters] - the facts of an image without pixels
     raw: RawImage,
     name: str,
     problem: str,

@@ -76,7 +76,7 @@ def test_a_long_run_of_replaced_lines_is_one_modification(
 def test_a_gap_past_its_bound_is_one_run_of_lines(
     monkeypatch: pytest.MonkeyPatch,
     gap: int,
-    whole: bool,  # ruff: ignore[boolean-type-hint-positional-argument] - pytest parameter
+    whole: bool,  # ruff: ignore[boolean-annotated-positional-parameter] - pytest parameter
 ) -> None:
     """Lines between two unique lines past the bound form one run."""
     monkeypatch.setattr(f"{MODULE}.GAP_MAX_CELLS", gap)

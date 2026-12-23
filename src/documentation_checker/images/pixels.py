@@ -74,7 +74,7 @@ _JXL_CODESTREAM: Final = b"\xff\x0a"
 _JXL_CONTAINER: Final = b"\x00\x00\x00\x0cJXL \x0d\x0a\x87\x0a"
 
 
-class UnreadableImage(Exception):  # ruff: ignore[error-suffix-on-exception-name] - public name set by the plan
+class UnreadableImage(Exception):  # ruff: ignore[exception-class-without-error-suffix] - public name set by the plan
     """An image whose pixels cannot be read.
 
     Attributes:
@@ -204,7 +204,7 @@ def open_raster(data: bytes) -> Image.Image:
         raise UnreadableImage(TOO_LARGE) from None
     except UnreadableImage:
         raise  # `_refuse_large` already tells why, before any decoding.
-    except Exception:  # ruff: ignore[blind-except] - any decoder failure on an untrusted file means it cannot be decoded
+    except Exception:  # ruff: ignore[catch-exception-or-base-exception] - any decoder failure on an untrusted file means it cannot be decoded
         raise UnreadableImage(CANNOT_DECODE) from None
 
 

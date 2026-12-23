@@ -852,7 +852,7 @@ class PdfShooter:
         except pdfium.PdfiumError, OSError, ValueError:
             return None
 
-    def _job(  # ruff: ignore[too-many-arguments] - the page, its area, its marks
+    def _job(  # ruff: ignore[too-many-parameters] - the page, its area, its marks
         self,
         page: int,
         turn: int,

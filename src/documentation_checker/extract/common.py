@@ -47,7 +47,7 @@ _WARNING_NAMES: Final = 10  # Most names of unreadable images in a warning.
 _INLINE_IMAGE: Final = "inline image"  # Name of an image without a name.
 
 
-def normalized_block(  # ruff: ignore[too-many-arguments] - one argument per field of a block
+def normalized_block(  # ruff: ignore[too-many-parameters] - one argument per field of a block
     kind: BlockKind,
     raw_text: str,
     source: SourceRef,
