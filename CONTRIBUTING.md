@@ -6,6 +6,9 @@ Report bugs and feature requests through the
 [issue tracker](https://github.com/cledouarec/documentation-checker/issues).
 Before opening a new issue, check that it has not already been reported.
 
+Report security vulnerabilities privately, as described in
+[SECURITY.md](SECURITY.md), never in a public issue.
+
 ## Pull requests
 
 - Create a dedicated branch from `main`.
