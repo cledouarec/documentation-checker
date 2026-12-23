@@ -63,7 +63,7 @@ Install [mise](https://mise.jdx.dev/), then from the repository root:
 ```bash
 mise install                # installs Python 3.15 and uv
 uv sync                     # creates .venv and installs all dependencies
-uv run pre-commit install   # installs the git hooks
+uv run pre-commit install   # installs the git hooks, commit message check included
 ```
 
 Run the test suite:
