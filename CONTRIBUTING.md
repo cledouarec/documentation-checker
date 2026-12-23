@@ -61,7 +61,7 @@ published on PyPI. The new version depends on the commit types:
 Install [mise](https://mise.jdx.dev/), then from the repository root:
 
 ```bash
-mise install                # installs Python 3.14 and uv
+mise install                # installs Python 3.15 and uv
 uv sync                     # creates .venv and installs all dependencies
 uv run pre-commit install   # installs the git hooks
 ```
