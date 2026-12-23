@@ -105,10 +105,11 @@ SDIST_ROOT_FILES: Final = {
     f"{STEM}/README.md",
     f"{STEM}/THIRD_PARTY_NOTICES.md",
     f"{STEM}/pyproject.toml",
-    f"{STEM}/pyproject.toml.orig",
     f"{STEM}/src",
     f"{STEM}/src/documentation_checker",
 }
+# uv before 0.14 adds a copy of pyproject.toml to the sdist, uv 0.14 does not
+UV_SDIST_EXTRA: Final = f"{STEM}/pyproject.toml.orig"
 DIST_INFO: Final = f"{STEM}.dist-info/"
 LICENCE_FILES: Final = (
     "LICENSE",
@@ -135,7 +136,8 @@ def test_built_sdist_and_wheel_hold_the_licences(tmp_path: Path) -> None:
     with tarfile.open(tmp_path / f"{STEM}.tar.gz") as sdist:
         names = set(sdist.getnames())
     prefix = f"{STEM}/src/documentation_checker/"
-    assert {n for n in names if not n.startswith(prefix)} == SDIST_ROOT_FILES
+    root_files = {n for n in names if not n.startswith(prefix)}
+    assert root_files - {UV_SDIST_EXTRA} == SDIST_ROOT_FILES
     for name in (
         "fr-toutesvariantes.aff",
         "fr-toutesvariantes.dic",
